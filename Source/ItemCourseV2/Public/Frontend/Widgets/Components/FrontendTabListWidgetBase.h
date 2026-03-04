@@ -1,0 +1,33 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "CommonTabListWidgetBase.h"
+#include "FrontendTabListWidgetBase.generated.h"
+
+class UFrontendCommonButtonBase;
+/**
+ * 
+ */
+UCLASS()
+class ITEMCOURSEV2_API UFrontendTabListWidgetBase : public UCommonTabListWidgetBase
+{
+	GENERATED_BODY()
+	
+public:
+	void RequestRegisteredTab(const FName &InTabId,const FText &InTabDisplayName);
+	
+private:
+	//~ Begin UWidget Interface
+#if WITH_EDITOR
+	virtual void ValidateCompiledDefaults(class IWidgetCompilerLog& CompileLog) const override;
+#endif
+	//~ End UWidget Interface
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Frontend Tab Settings", meta = (AllowPrivateAccess = "true", ClampMin = "0", ClampMax = "10"))
+	int32 DebugEditorPreviewTabCount = 3;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Frontend Tab Settings", meta = (AllowPrivateAccess = "true"))
+	TSubclassOf<UFrontendCommonButtonBase> TabButtonEntryWidgetClass; 
+};

@@ -1,0 +1,28 @@
+# Unreal Engine
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Content/
+
+# Visual Studio
+.vs/
+*.VC.db
+*.VC.opendb
+*.sln
+*.sdf
+*.opensdf
+
+# Rider
+.idea/
+*.sln.iml
+Intermediate/ProjectFiles/.Rider/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build files
+*.pdb
+*.obj
+*.pch

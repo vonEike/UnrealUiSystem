@@ -1,0 +1,26 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "NativeGameplayTags.h"
+
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item)
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_Type)
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_Type_Basic)
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_Type_Equippable)
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_Type_Consumable)
+
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_Rarity)
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_Rarity_Common)
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_Rarity_Rare)
+
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_EquipmentSlot)
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_EquipmentSlot_Head)
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_EquipmentSlot_Torso)
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_EquipmentSlot_Feet)
+
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_Attributes)
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_Attributes_Durability)
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Item_Attributes_Power)
+
