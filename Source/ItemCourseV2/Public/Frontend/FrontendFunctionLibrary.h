@@ -19,4 +19,6 @@ class ITEMCOURSEV2_API UFrontendFunctionLibrary : public UBlueprintFunctionLibra
 public:
 	UFUNCTION(BlueprintPure, Category = "Frontend Function Library")
 	static TSoftClassPtr<UWidget_ActivatableBase> GetFrontendWidgetClassByTag( UPARAM(meta = (Categories = "Frontend.Widget")) FGameplayTag InWidgetTag);
+	
+	static TSoftObjectPtr<UTexture2D> GetFrontendSoftImageByTag( UPARAM(meta = (Categories = "Frontend.Image")) FGameplayTag InImageTag);
 };

@@ -3,9 +3,12 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Frontend/FrontendEnumTypes.h"
 #include "Frontend/Widgets/Widget_ActivatableBase.h"
 #include "Widget_OptionsScreen.generated.h"
 
+class UListDataObject_Base;
+class UWidget_OptionsDetailsView;
 class UFrontendCommonListView;
 class UFrontendTabListWidgetBase;
 class UOptionsDataRegistry;
@@ -24,12 +27,19 @@ protected:
 	
 	//~Begin CommonActivatableWidget Interface
 	virtual void NativeOnActivated() override;
+	virtual void NativeOnDeactivated() override;
 	//~End CommonActivatableWidget Interface
 	
 private:
-	
 	UFUNCTION()
 	void OnOptionsTabSelected(FName TabId);
+	
+	void OnListViewItemHovered(UObject* InHoveredItem, bool bWasHovered);
+	void OnListViewItemSelected(UObject* InSelectedItem);
+	
+	FString TryGetEntryWidgetClassName(UObject* InOwningListObject) const;
+	
+	void OnListViewListDataModified( UListDataObject_Base* ModifiedData, EOptionListDataModifyReason ModifyReason);
 	
 	//*** Data Registry ****//
 	UOptionsDataRegistry* GetOrCreateDataRegistry();
@@ -42,6 +52,9 @@ private:
 	//**** Bound Widget ****//
 	UPROPERTY(meta = (BindWidget))
 	UFrontendTabListWidgetBase* TabListWidget_OptionTabs;
+	
+	UPROPERTY(meta = (BindWidget))
+	UWidget_OptionsDetailsView* Widget_OptionsDetailsView;
 	
 	UPROPERTY(meta = (BindWidget))
 	UFrontendCommonListView* CommonListView_OptionList;
@@ -57,4 +70,10 @@ private:
 	void OnResetBoundActionTriggered();
 	void OnBackBoundActionTriggered();
 	// **** Bound Action *****//
+	
+	UPROPERTY(Transient)
+	TArray<UListDataObject_Base*> ResettableDataArray;
+	
+	bool bIsDataBeingReset = false;
+	
 };

@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Frontend/FrontendEnumTypes.h"
 #include "UObject/Object.h"
 #include "ListDataObject_Base.generated.h"
 
@@ -16,7 +17,9 @@ class ITEMCOURSEV2_API UListDataObject_Base : public UObject
 	GENERATED_BODY()
 	
 public:
-	//declare delegate here
+	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnListDataModifiedDelegate, UListDataObject_Base*, EOptionListDataModifyReason)
+	
+	FOnListDataModifiedDelegate OnListDataModified;
 	
 	void InitDataObject();
 	
@@ -30,8 +33,16 @@ public:
 	virtual TArray<UListDataObject_Base*> GetAllChildListData() const {return  TArray<UListDataObject_Base*>();}
 	virtual bool HasAnyChildListData() const {return false;}
 	
+	virtual bool HasDefaultValue() const {return false;}
+	virtual bool CanResetBackToDefaultValue() const {return false;}
+	virtual bool TryResetBackToDefaultValue() {return false;}
+	
+	void SetShouldApplySettingsImmediately(bool bShouldApplyRightAway) {bShouldApplyChangeImmediately = bShouldApplyRightAway;};
 protected:
+	//Empty in base class. The Child classes should override it to handle initialization
 	virtual void OnDataObjectInitialized();
+	
+	virtual void NotifyListDataModified(UListDataObject_Base* ModifiedData , EOptionListDataModifyReason ModifiedReason = EOptionListDataModifyReason::DirectlyModified);
 	
 private:
 	FName DataId;
@@ -43,4 +54,5 @@ private:
 	UPROPERTY(Transient)
 	UListDataObject_Base* ParentData;
 	
+	bool bShouldApplyChangeImmediately = false;
 };

@@ -18,6 +18,9 @@ class ITEMCOURSEV2_API UFrontendCommonButtonBase : public UCommonButtonBase
 public:
 	UFUNCTION(BlueprintCallable)
 	void SetButtonText(FText InText);
+	
+	UFUNCTION(BlueprintCallable)
+	FText GetButtonText() const;
 
 private:
 	//~ Begin UUserWidget Interface

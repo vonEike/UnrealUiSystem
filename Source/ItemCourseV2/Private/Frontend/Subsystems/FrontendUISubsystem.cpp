@@ -88,7 +88,7 @@ void UFrontendUISubsystem::PushSoftWidgetToStackAsync(const FGameplayTag& InWidg
 	);
 }
 
-void UFrontendUISubsystem::PushConfirmScreenToModalStackAsync(EConfirmScreenType& InScreenType,
+void UFrontendUISubsystem::PushConfirmScreenToModalStackAsync(const EConfirmScreenType& InScreenType,
                                                               const FText& InScreenTitle, const FText& InScreenMsg,
                                                               TFunction<void(EConfirmScreenButtonType)>
                                                               ButtonClickedCallback)

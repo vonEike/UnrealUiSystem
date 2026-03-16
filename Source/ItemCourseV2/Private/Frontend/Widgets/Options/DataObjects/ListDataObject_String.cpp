@@ -3,6 +3,8 @@
 
 #include "Frontend/Widgets/Options/DataObjects/ListDataObject_String.h"
 
+#include "Frontend/Widgets/Options/OptionsDataInteractionHelper.h"
+
 void UListDataObject_String::AddDynamicOption(const FString& InStringValue, const FText& InTextValue)
 {
 	AvailableOptionsStringArray.Add(InStringValue);
@@ -26,7 +28,13 @@ void UListDataObject_String::AdvanceToNextOption()
 	{
 		CurrentStringValue = AvailableOptionsStringArray[0];
 	}
-	//delegate here
+	
+	TrySetDisplayTextByStringValue(CurrentStringValue);
+	if (DataDynamicGetter)
+	{
+		DataDynamicSetter->SetValueFromString(CurrentStringValue);
+		NotifyListDataModified(this);
+	}
 }
 
 void UListDataObject_String::BackToPreviousOption()
@@ -46,7 +54,12 @@ void UListDataObject_String::BackToPreviousOption()
 	{
 		CurrentStringValue = AvailableOptionsStringArray.Last();
 	}
-	//delegate here
+	TrySetDisplayTextByStringValue(CurrentStringValue);
+	if (DataDynamicGetter)
+	{
+		DataDynamicSetter->SetValueFromString(CurrentStringValue);
+		NotifyListDataModified(this);
+	}
 	
 }
 
@@ -56,12 +69,42 @@ void UListDataObject_String::OnDataObjectInitialized()
 	{
 		CurrentStringValue = AvailableOptionsStringArray[0];
 	}
-	
+	if (DataDynamicGetter)
+	{
+		if(!DataDynamicGetter->GetValueAsString().IsEmpty())
+		{
+			CurrentStringValue = DataDynamicGetter->GetValueAsString();
+		}
+	}
 	if(!TrySetDisplayTextByStringValue(CurrentStringValue))
 	{
 		CurrentDisplayText = FText::FromString(TEXT("Invalid Option"));
 	}
 	
+}
+
+bool UListDataObject_String::CanResetBackToDefaultValue() const
+{
+	return HasDefaultValue() && CurrentStringValue != GetDefaultValueAsString();
+}
+
+bool UListDataObject_String::TryResetBackToDefaultValue()
+{
+	if (CanResetBackToDefaultValue())
+	{
+		CurrentStringValue = GetDefaultValueAsString();
+		
+		TrySetDisplayTextByStringValue(CurrentStringValue);
+		if (DataDynamicSetter)
+		{
+			DataDynamicSetter->SetValueFromString(CurrentStringValue);
+			
+			NotifyListDataModified(this,EOptionListDataModifyReason::ResetToDefault);
+			
+			return true;
+		}
+	}
+	return false;
 }
 
 bool UListDataObject_String::TrySetDisplayTextByStringValue(const FString& InStringValue)

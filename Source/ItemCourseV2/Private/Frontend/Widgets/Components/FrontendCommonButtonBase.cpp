@@ -22,6 +22,15 @@ void UFrontendCommonButtonBase::SetButtonText(FText InText)
 	CommonTextBlock_ButtonText->SetText(bUserUpperCaseForButtonText ? InText.ToUpper() : InText);
 }
 
+FText UFrontendCommonButtonBase::GetButtonText() const
+{
+	if (CommonTextBlock_ButtonText)
+	{
+		return CommonTextBlock_ButtonText->GetText();
+	}
+	return FText();
+}
+
 void UFrontendCommonButtonBase::NativePreConstruct()
 {
 	Super::NativePreConstruct();

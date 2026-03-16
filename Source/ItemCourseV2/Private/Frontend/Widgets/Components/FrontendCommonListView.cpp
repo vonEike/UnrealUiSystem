@@ -6,6 +6,7 @@
 #include "Editor/WidgetCompilerLog.h"
 #include "Frontend/Widgets/Options/DataAsset_DataListEntryMapping.h"
 #include "Frontend/Widgets/Options/DataObjects/ListDataObject_Base.h"
+#include "Frontend/Widgets/Options/DataObjects/ListDataObject_Collection.h"
 #include "Frontend/Widgets/Options/ListEntries/Widget_ListEntry_Base.h"
 
 
@@ -25,6 +26,11 @@ UUserWidget& UFrontendCommonListView::OnGenerateEntryWidgetInternal(UObject* Ite
 	{
 		return Super::OnGenerateEntryWidgetInternal(Item, DesiredEntryClass, OwnerTable);
 	}
+}
+
+bool UFrontendCommonListView::OnIsSelectableOrNavigableInternal(UObject* FirstSelectedItem)
+{
+	return !FirstSelectedItem->IsA<UListDataObject_Collection>();
 }
 
 void UFrontendCommonListView::ValidateCompiledDefaults(class IWidgetCompilerLog& CompileLog) const

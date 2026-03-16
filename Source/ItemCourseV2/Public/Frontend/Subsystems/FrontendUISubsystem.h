@@ -43,7 +43,7 @@ public:
 	                                TFunction<void(EAsyncPushWidgetState, UWidget_ActivatableBase*)>
 	                                AsyncWidgetPushCallback);
 
-	void PushConfirmScreenToModalStackAsync(EConfirmScreenType& InScreenType, const FText& InScreenTitle,
+	void PushConfirmScreenToModalStackAsync(const EConfirmScreenType& InScreenType, const FText& InScreenTitle,
 	                                        const FText& InScreenMsg, TFunction<void(EConfirmScreenButtonType)> ButtonClickedCallback );
 
 	UPROPERTY(BlueprintAssignable)

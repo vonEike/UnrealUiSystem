@@ -23,7 +23,8 @@ public class ItemCourseV2 : ModuleRules
 			"DeveloperSettings",
 			"BlueprintGraph",
 			"CommonInput",
-			"CommonUI"
+			"CommonUI",
+			"PropertyPath"
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });

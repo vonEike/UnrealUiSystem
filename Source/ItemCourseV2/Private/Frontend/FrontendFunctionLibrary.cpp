@@ -13,3 +13,13 @@ TSoftClassPtr<UWidget_ActivatableBase> UFrontendFunctionLibrary::GetFrontendWidg
 	
 	return FrontendDeveloperSettings->WidgetContainer.FindRef(InWidgetTag);
 }
+
+TSoftObjectPtr<UTexture2D> UFrontendFunctionLibrary::GetFrontendSoftImageByTag(FGameplayTag InImageTag)
+{
+	const UFrontendDeveloperSettings* FrontendDeveloperSettings = GetDefault<UFrontendDeveloperSettings>();
+	
+	checkf(FrontendDeveloperSettings->OptionsImageContainer.Contains(InImageTag), TEXT("Image does not exist under this tag %s"), *InImageTag.ToString());
+	
+	return FrontendDeveloperSettings->OptionsImageContainer.FindRef(InImageTag);
+	
+}

@@ -6,6 +6,7 @@
 #include "Frontend/Widgets/Options/DataObjects/ListDataObject_Base.h"
 #include "ListDataObject_Value.generated.h"
 
+class FOptionsDataInteractionHelper;
 /**
  * 
  */
@@ -13,5 +14,22 @@ UCLASS(Abstract)
 class ITEMCOURSEV2_API UListDataObject_Value : public UListDataObject_Base
 {
 	GENERATED_BODY()
+public:
 	
+	void SetDataDynamicGetter(const TSharedPtr<FOptionsDataInteractionHelper>& InDynamicGetter);
+	void SetDataDynamicSetter(const TSharedPtr<FOptionsDataInteractionHelper>& InDynamicSetter);
+	
+	void SetDefaultValueFromString(const FString& InDefaultValue) {DefaultStringValue = InDefaultValue;}
+	
+	//~Begin UListDataObject_Base Interface
+	virtual bool HasDefaultValue() const override {return DefaultStringValue.IsSet();}
+	//~End UListDataObject_Base Interface
+	
+	FString GetDefaultValueAsString() const {return DefaultStringValue.GetValue();}
+	
+protected:
+	TSharedPtr<FOptionsDataInteractionHelper> DataDynamicGetter;
+	TSharedPtr<FOptionsDataInteractionHelper> DataDynamicSetter;
+	
+	TOptional<FString> DefaultStringValue;
 };

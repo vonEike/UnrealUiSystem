@@ -24,6 +24,8 @@ public:
 	
 	TArray<UListDataObject_Base*> GetListSourceItemBySelectedId(FName& InTabId);
 	
+	void FindChildListDataRecursively(UListDataObject_Base* InParentListData, TArray<UListDataObject_Base*>& OutAllChildListData);
+	
 private:
 	void InitGameplayCollectionTab();
 	void InitAudioCollectionTab();

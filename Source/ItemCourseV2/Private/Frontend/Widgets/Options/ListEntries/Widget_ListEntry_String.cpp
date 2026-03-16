@@ -3,7 +3,6 @@
 
 #include "Frontend/Widgets/Options/ListEntries/Widget_ListEntry_String.h"
 
-#include "Frontend/FrontendDebugHelper.h"
 #include "Frontend/Widgets/Components/FrontendCommonButtonBase.h"
 #include "Frontend/Widgets/Components/FrontendCommonRotator.h"
 #include "Frontend/Widgets/Options/DataObjects/ListDataObject_String.h"
@@ -14,6 +13,8 @@ void UWidget_ListEntry_String::NativeOnInitialized()
 	
 	CommonButton_NextSetting->OnClicked().AddUObject(this, &ThisClass::OnNextSettingButtonPressed);
 	CommonButton_PreviousSetting->OnClicked().AddUObject(this, &ThisClass::OnPreviousSettingButtonPressed);
+	
+	CommonRotator_AvailableSettings->OnClicked().AddLambda([this](){SelectThisEntryWidget();});
 }
 
 void UWidget_ListEntry_String::OnOwningListDataObjectSet(UListDataObject_Base* InOwningListDataObject)
@@ -28,12 +29,22 @@ void UWidget_ListEntry_String::OnOwningListDataObjectSet(UListDataObject_Base* I
 	
 }
 
+void UWidget_ListEntry_String::OnOwningListDataObjectModified(UListDataObject_Base* OwningModifiedData,
+	EOptionListDataModifyReason ModifyReason)
+{
+	if (CachedOwningStringDataObject)
+	{
+		CommonRotator_AvailableSettings->SetSelectedOptionByText(CachedOwningStringDataObject->GetCurrentDisplayText());
+	}
+}
+
 void UWidget_ListEntry_String::OnNextSettingButtonPressed()
 {
 	if (CachedOwningStringDataObject)
 	{
 		CachedOwningStringDataObject->AdvanceToNextOption();
 	}
+	SelectThisEntryWidget();
 }
 
 void UWidget_ListEntry_String::OnPreviousSettingButtonPressed()
@@ -42,4 +53,5 @@ void UWidget_ListEntry_String::OnPreviousSettingButtonPressed()
 	{
 		CachedOwningStringDataObject->BackToPreviousOption();
 	}
+	SelectThisEntryWidget();
 }

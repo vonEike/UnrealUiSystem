@@ -20,4 +20,7 @@ class ITEMCOURSEV2_API UFrontendDeveloperSettings : public UDeveloperSettings
 	UPROPERTY(Config, EditAnywhere, meta = (DisplayName = "Widget Reference" , Categories = "Frontend.Widget"))
 	TMap<FGameplayTag, TSoftClassPtr<UWidget_ActivatableBase>> WidgetContainer;
 	
+	UPROPERTY(Config, EditAnywhere, meta = (DisplayName = "Test Image Reference" , Categories = "Frontend.Image"))
+	TMap<FGameplayTag, TSoftObjectPtr<UTexture2D>> OptionsImageContainer;
+	
 };
