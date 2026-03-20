@@ -21,11 +21,20 @@ public class ItemCourseV2 : ModuleRules
 			"Slate",
 			"GameplayTags",
 			"DeveloperSettings",
-			"BlueprintGraph",
 			"CommonInput",
 			"CommonUI",
 			"PropertyPath"
 		});
+		
+		if (Target.bBuildEditor)
+		{
+			PrivateDependencyModuleNames.AddRange(new string[]
+			{
+				"UnrealEd",
+				"BlueprintGraph",
+				"KismetCompiler"
+			});
+		}
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });
 

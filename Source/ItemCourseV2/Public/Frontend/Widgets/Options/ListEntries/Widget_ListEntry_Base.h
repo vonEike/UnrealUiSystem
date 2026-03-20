@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "CommonUserWidget.h"
 #include "Blueprint/IUserObjectListEntry.h"
-#include "Frontend/FrontendEnumTypes.h"
+#include "Frontend/FrontendTypes/FrontendEnumTypes.h"
 #include "Widget_ListEntry_Base.generated.h"
 
 class UListDataObject_Base;
@@ -33,6 +33,11 @@ protected:
 	
 	//The Child class should override this function to update UI values after the data object has been modified. Super call is not needed.
 	virtual void OnOwningListDataObjectModified(UListDataObject_Base* OwningModifiedData, EOptionListDataModifyReason ModifyReason);
+	
+	virtual void OnOwningDependencyDataObjectModified(UListDataObject_Base* OwningModifiedDependencyData, EOptionListDataModifyReason ModifyReason);
+	
+	//The child class should override this to change an editable state of the widget it owns. Super call is expected.
+	virtual void OnToggleEditableState(bool bIsEditable);
 	
 	void SelectThisEntryWidget();
 private:

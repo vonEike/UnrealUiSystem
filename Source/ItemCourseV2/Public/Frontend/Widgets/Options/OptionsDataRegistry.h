@@ -17,7 +17,7 @@ class ITEMCOURSEV2_API UOptionsDataRegistry : public UObject
 	GENERATED_BODY()
 	
 public:
-	//Gets called by option screen right after object of type Registry is created
+	//Gets called by the option screen right after an object of type Registry is created
 	void InitOptionsDataRegistry(ULocalPlayer* InOwningLocalPlayer);
 	
 	const TArray<UListDataObject_Collection*>& GetRegisteredOptionsTabCollections() const { return RegisteredOptionsTabCollections; }

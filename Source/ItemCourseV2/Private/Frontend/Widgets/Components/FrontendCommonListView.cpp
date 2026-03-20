@@ -32,7 +32,7 @@ bool UFrontendCommonListView::OnIsSelectableOrNavigableInternal(UObject* FirstSe
 {
 	return !FirstSelectedItem->IsA<UListDataObject_Collection>();
 }
-
+#if WITH_EDITOR
 void UFrontendCommonListView::ValidateCompiledDefaults(class IWidgetCompilerLog& CompileLog) const
 {
 	Super::ValidateCompiledDefaults(CompileLog);
@@ -42,3 +42,4 @@ void UFrontendCommonListView::ValidateCompiledDefaults(class IWidgetCompilerLog&
 			GetClass()->GetName() + TEXT("This class need a assigned List Entry Mapping")));
 	}
 }
+#endif

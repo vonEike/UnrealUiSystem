@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Frontend/FrontendEnumTypes.h"
+#include "Frontend/FrontendTypes/FrontendEnumTypes.h"
 #include "Frontend/Widgets/Widget_ActivatableBase.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "FrontendUISubsystem.generated.h"

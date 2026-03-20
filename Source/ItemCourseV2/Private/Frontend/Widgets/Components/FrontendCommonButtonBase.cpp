@@ -11,7 +11,12 @@ void UFrontendCommonButtonBase::SetButtonText(FText InText)
 {
 	if (!CommonTextBlock_ButtonText)
 	{
+		
 		UE_LOGFMT(FrontendLogging, Warning , "CommonTextBlock_ButtonText is invalid. Cannot set text for the button");
+		if (!InText.IsEmpty())
+		{
+			UE_LOGFMT(FrontendLogging, Warning , "InText {0}", *InText.ToString());
+		}
 		return;
 	}
 	if (InText.IsEmpty())

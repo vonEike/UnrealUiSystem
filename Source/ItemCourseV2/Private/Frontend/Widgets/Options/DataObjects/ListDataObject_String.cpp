@@ -107,6 +107,24 @@ bool UListDataObject_String::TryResetBackToDefaultValue()
 	return false;
 }
 
+bool UListDataObject_String::CanSetToForcedStringValue(const FString& InForcedValue) const
+{
+	return CurrentStringValue != InForcedValue;
+}
+
+void UListDataObject_String::OnSetForcedStringValue(const FString& InForcedValue)
+{
+	CurrentStringValue = InForcedValue;
+	
+	TrySetDisplayTextByStringValue(CurrentStringValue);
+	if (DataDynamicSetter)
+	{
+		DataDynamicSetter->SetValueFromString(CurrentStringValue);
+		
+		NotifyListDataModified(this,EOptionListDataModifyReason::DependencyModified);
+	}
+}
+
 bool UListDataObject_String::TrySetDisplayTextByStringValue(const FString& InStringValue)
 {
 	const int32 FoundIndex = AvailableOptionsStringArray.IndexOfByKey(InStringValue);

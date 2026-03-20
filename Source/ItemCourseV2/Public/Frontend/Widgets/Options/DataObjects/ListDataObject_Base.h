@@ -3,7 +3,8 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Frontend/FrontendEnumTypes.h"
+#include "Frontend/FrontendTypes/FrontendEnumTypes.h"
+#include "Frontend/FrontendTypes/FrontendStructTypes.h"
 #include "UObject/Object.h"
 #include "ListDataObject_Base.generated.h"
 
@@ -20,6 +21,7 @@ public:
 	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnListDataModifiedDelegate, UListDataObject_Base*, EOptionListDataModifyReason)
 	
 	FOnListDataModifiedDelegate OnListDataModified;
+	FOnListDataModifiedDelegate OnDependencyDataModified;
 	
 	void InitDataObject();
 	
@@ -37,6 +39,14 @@ public:
 	virtual bool CanResetBackToDefaultValue() const {return false;}
 	virtual bool TryResetBackToDefaultValue() {return false;}
 	
+	//Gets called from OptionDataRegistry for adding in edit conditions for the constructed list data object
+	void AddEditCondition(const FOptionsDataEditConditionDescriptor& InEditConditionDesc);
+	
+	//Gets called from OptionDataRegistry to add in dependency data
+	void AddEditDependencyData(UListDataObject_Base* InEditDependencyData);
+	
+	bool IsDataCurrentlyEditable();
+	
 	void SetShouldApplySettingsImmediately(bool bShouldApplyRightAway) {bShouldApplyChangeImmediately = bShouldApplyRightAway;};
 protected:
 	//Empty in base class. The Child classes should override it to handle initialization
@@ -44,6 +54,13 @@ protected:
 	
 	virtual void NotifyListDataModified(UListDataObject_Base* ModifiedData , EOptionListDataModifyReason ModifiedReason = EOptionListDataModifyReason::DirectlyModified);
 	
+	// The child class should override this to allow the value to be set to the forced string value
+	virtual bool CanSetToForcedStringValue(const FString& InForcedValue) const {return false;}
+	
+	// The child class should override this to specify how to set the current value to the forced value
+	virtual void OnSetForcedStringValue(const FString& InForcedValue) {}
+	
+	virtual void OnEditDependencyDataModified(UListDataObject_Base* ModifiedDependencyData, EOptionListDataModifyReason ModifyReason);
 private:
 	FName DataId;
 	FText DataDisplayName;
@@ -55,4 +72,7 @@ private:
 	UListDataObject_Base* ParentData;
 	
 	bool bShouldApplyChangeImmediately = false;
+	
+	UPROPERTY(Transient)
+	TArray<FOptionsDataEditConditionDescriptor> EditConditionDescArray;
 };

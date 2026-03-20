@@ -38,6 +38,15 @@ void UWidget_ListEntry_String::OnOwningListDataObjectModified(UListDataObject_Ba
 	}
 }
 
+void UWidget_ListEntry_String::OnToggleEditableState(bool bIsEditable)
+{
+	Super::OnToggleEditableState(bIsEditable);
+	
+	CommonRotator_AvailableSettings->SetIsEnabled(bIsEditable);
+	CommonButton_NextSetting->SetIsEnabled(bIsEditable);
+	CommonButton_PreviousSetting->SetIsEnabled(bIsEditable);
+}
+
 void UWidget_ListEntry_String::OnNextSettingButtonPressed()
 {
 	if (CachedOwningStringDataObject)

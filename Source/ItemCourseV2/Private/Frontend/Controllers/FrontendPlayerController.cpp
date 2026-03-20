@@ -3,6 +3,7 @@
 #include "Frontend/Controllers/FrontendPlayerController.h"
 
 #include "Camera/CameraActor.h"
+#include "Frontend/Settings/FrontendGameUserSettings.h"
 #include "Kismet/GameplayStatics.h"
 
 void AFrontendPlayerController::OnPossess(APawn* InPawn)
@@ -15,5 +16,11 @@ void AFrontendPlayerController::OnPossess(APawn* InPawn)
 	if (!CameraActors.IsEmpty())
 	{
 		SetViewTarget(CameraActors[0]);
+	}
+	UFrontendGameUserSettings* GameUserSettings = UFrontendGameUserSettings::Get();
+	if (GameUserSettings->GetLastCPUBenchmarkResult() == -1 || GameUserSettings->GetLastGPUBenchmarkResult() == 1)
+	{
+		GameUserSettings->RunHardwareBenchmark();
+		GameUserSettings->ApplyHardwareBenchmarkResults();
 	}
 }

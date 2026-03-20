@@ -10,7 +10,7 @@
 #include "Frontend/Widgets/Options/DataObjects/ListDataObject_String.h"
 #include "Frontend/Widgets/Options/OptionsDataInteractionHelper.h"
 #include "Frontend/Widgets/Options/DataObjects/ListDataObject_Scalar.h"
-#include "Frontend/Widgets/Options/ListEntries/Widget_ListEntry_Scalar.h"
+#include "Frontend/Widgets/Options/DataObjects/ListDataObject_StringResolution.h"
 
 #define MAKE_OPTIONS_DATA_CONTROL(GetterOrSetterFuncName) \
 	MakeShared<FOptionsDataInteractionHelper>(GET_FUNCTION_NAME_STRING_CHECKED(UFrontendGameUserSettings, GetterOrSetterFuncName))
@@ -187,7 +187,76 @@ void UOptionsDataRegistry::InitVideoCollectionTab()
 	UListDataObject_Collection* VideoTabCollection = NewObject<UListDataObject_Collection>();
 	VideoTabCollection->SetDataId(FName("VideoTabCollection"));
 	VideoTabCollection->SetDataDisplayName(FText::FromString(TEXT("Video")));
+	
+	UListDataObject_StringEnum* CreatedWindowMode = nullptr;
 
+	//Display Category
+	{
+		UListDataObject_Collection* DisplayCategoryCollection = NewObject<UListDataObject_Collection>();
+		DisplayCategoryCollection->SetDataId(FName("DisplayCategoryCollection"));
+		DisplayCategoryCollection->SetDataDisplayName(FText::FromString(TEXT("Display")));
+		VideoTabCollection->AddChildListData(DisplayCategoryCollection);
+		
+		FOptionsDataEditConditionDescriptor PackagedBuildOnlyCondition;
+		
+		PackagedBuildOnlyCondition.SetEditConditionFunc(
+			[]()-> bool
+			{
+				const bool bIsEditor = GIsEditor || GIsPlayInEditorWorld;
+				
+				return !bIsEditor;
+			}	
+		);
+		
+		PackagedBuildOnlyCondition.SetDisabledRichReason(TEXT("\n\n<Disabled>This option is only available in packaged builds.</>"));
+		
+		//Window Mode
+		{
+			UListDataObject_StringEnum* WindowMode = NewObject<UListDataObject_StringEnum>();
+			WindowMode->SetDataId(FName("WindowMode"));
+			WindowMode->SetDataDisplayName(FText::FromString(TEXT("Window Mode")));
+			WindowMode->AddEnumOption(EWindowMode::Fullscreen, FText::FromString(TEXT("Fullscreen")));
+			WindowMode->AddEnumOption(EWindowMode::Windowed, FText::FromString(TEXT("Windowed")));
+			WindowMode->AddEnumOption(EWindowMode::WindowedFullscreen, FText::FromString(TEXT("Windowed Fullscreen")));
+			WindowMode->SetDefaultValueFromEnumOption(EWindowMode::WindowedFullscreen);
+			WindowMode->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetFullscreenMode));
+			WindowMode->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetFullscreenMode));
+			WindowMode->SetShouldApplySettingsImmediately(true);
+			CreatedWindowMode = WindowMode;
+			WindowMode->AddEditCondition(PackagedBuildOnlyCondition);
+			DisplayCategoryCollection->AddChildListData(WindowMode);
+		}
+		
+		//Display Resolution
+		{
+			UListDataObject_StringResolution* ScreenResolution = NewObject<UListDataObject_StringResolution>();
+			ScreenResolution->SetDataId(FName("ScreenResolution"));
+			ScreenResolution->SetDataDisplayName(FText::FromString(TEXT("Screen Resolution")));
+			ScreenResolution->InitResolutionValues();
+			ScreenResolution->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetScreenResolution));
+			ScreenResolution->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetScreenResolution));
+			ScreenResolution->SetShouldApplySettingsImmediately(true);
+			ScreenResolution->AddEditCondition(PackagedBuildOnlyCondition);
+			
+			FOptionsDataEditConditionDescriptor WindowModeEditCondition;
+			
+			WindowModeEditCondition.SetEditConditionFunc(
+				[CreatedWindowMode]()->bool
+				{
+					const bool bIsBorderlessWindow = CreatedWindowMode->GetCurrentValueAsEnum<EWindowMode::Type>() == EWindowMode::WindowedFullscreen;
+					
+					return !bIsBorderlessWindow;
+				}
+			);
+			WindowModeEditCondition.SetDisabledRichReason(TEXT("\n\n<Disabled>This option is only available when the window mode is set to Windowed Fullscreen.</>"));
+			WindowModeEditCondition.SetDisabledForcedStringValue(ScreenResolution->GetMaximumAllowedResolution());
+			ScreenResolution->AddEditCondition(WindowModeEditCondition);
+			
+			ScreenResolution->AddEditDependencyData(CreatedWindowMode);
+			
+			DisplayCategoryCollection->AddChildListData(ScreenResolution);
+		}
+	}
 	RegisteredOptionsTabCollections.Add(VideoTabCollection);
 }
 

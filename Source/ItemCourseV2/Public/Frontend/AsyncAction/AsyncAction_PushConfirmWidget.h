@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Frontend/FrontendEnumTypes.h"
+#include "Frontend/FrontendTypes/FrontendEnumTypes.h"
 #include "Kismet/BlueprintAsyncActionBase.h"
 #include "AsyncAction_PushConfirmWidget.generated.h"
 
