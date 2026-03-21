@@ -25,11 +25,12 @@ public:
 	virtual bool HasDefaultValue() const override {return DefaultStringValue.IsSet();}
 	//~End UListDataObject_Base Interface
 	
+protected:
 	FString GetDefaultValueAsString() const {return DefaultStringValue.GetValue();}
 	
-protected:
 	TSharedPtr<FOptionsDataInteractionHelper> DataDynamicGetter;
 	TSharedPtr<FOptionsDataInteractionHelper> DataDynamicSetter;
 	
+private:
 	TOptional<FString> DefaultStringValue;
 };

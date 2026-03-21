@@ -51,7 +51,7 @@ void UListDataObject_Scalar::SetCurrentValueFromSlider(float InNewValue)
 
 bool UListDataObject_Scalar::CanResetBackToDefaultValue() const
 {
-	if (DataDynamicGetter)
+	if (DataDynamicGetter && HasDefaultValue())
 	{
 		float DefaultValue = StringToFloat(GetDefaultValueAsString());
 		float CurrentValue = StringToFloat(DataDynamicGetter->GetValueAsString());
@@ -73,6 +73,14 @@ bool UListDataObject_Scalar::TryResetBackToDefaultValue()
 		}
 	}
 	return false;
+}
+
+void UListDataObject_Scalar::OnEditDependencyDataModified(UListDataObject_Base* ModifiedDependencyData,
+	EOptionListDataModifyReason ModifyReason)
+{
+	NotifyListDataModified(this,EOptionListDataModifyReason::DependencyModified);
+	
+	Super::OnEditDependencyDataModified(ModifiedDependencyData, ModifyReason);
 }
 
 float UListDataObject_Scalar::StringToFloat(const FString& InString) const

@@ -53,7 +53,6 @@ bool UListDataObject_Base::IsDataCurrentlyEditable()
 
 			if (CanSetToForcedStringValue(ForcedStringValue))
 			{
-				
 				OnSetForcedStringValue(ForcedStringValue);
 			}
 		}

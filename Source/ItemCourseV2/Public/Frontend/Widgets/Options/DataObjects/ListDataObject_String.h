@@ -41,6 +41,8 @@ public:
 	FORCEINLINE FText GetCurrentDisplayText() const { return CurrentDisplayText; }
 };
 
+
+//************ UListDataObject_StringEnum ************//
 UCLASS()
 class ITEMCOURSEV2_API UListDataObject_StringEnum : public UListDataObject_String
 {
@@ -73,3 +75,25 @@ public:
 		SetDefaultValueFromString(ConvertedEnumString);
 	}
 };
+//************ UListDataObject_StringEnum ************//
+
+
+//************ UListDataObject_StringInteger ************//
+UCLASS()
+class ITEMCOURSEV2_API UListDataObject_StringInteger : public UListDataObject_String
+{
+	GENERATED_BODY()
+	
+public:
+	void AddIntegerOption(int32 InIntValue, const FText& InDisplayText);
+	
+protected:
+	
+	//~Begin UListDataObject_String Interface
+	virtual void OnDataObjectInitialized() override;
+	virtual void OnEditDependencyDataModified(UListDataObject_Base* ModifiedDependencyData, EOptionListDataModifyReason ModifyReason) override;
+	//~Begin UListDataObject_String Interface
+	
+};
+
+//************ UListDataObject_StringInteger ************//

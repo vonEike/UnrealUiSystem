@@ -136,3 +136,44 @@ bool UListDataObject_String::TrySetDisplayTextByStringValue(const FString& InStr
 	}
 	return false;
 }
+
+
+//************ UListDataObject_StringInteger ************//
+void UListDataObject_StringInteger::AddIntegerOption(int32 InIntValue, const FText& InDisplayText)
+{
+	AddDynamicOption(LexToString(InIntValue), InDisplayText);
+}
+
+void UListDataObject_StringInteger::OnDataObjectInitialized()
+{
+	Super::OnDataObjectInitialized();
+
+	if (!TrySetDisplayTextByStringValue(CurrentStringValue))
+	{
+		CurrentDisplayText = FText::FromString(TEXT("Custom"));
+	}
+}
+
+void UListDataObject_StringInteger::OnEditDependencyDataModified(UListDataObject_Base* ModifiedDependencyData,
+	EOptionListDataModifyReason ModifyReason)
+{
+	if (DataDynamicGetter)
+	{
+		if (CurrentStringValue == DataDynamicGetter->GetValueAsString())
+		{
+			return;
+		}
+		CurrentStringValue = DataDynamicGetter->GetValueAsString();
+		
+		if(!TrySetDisplayTextByStringValue(CurrentStringValue))
+		{
+			CurrentDisplayText = FText::FromString(TEXT("Custom"));
+		}
+		
+		NotifyListDataModified(this,EOptionListDataModifyReason::DependencyModified);
+	}
+	
+	Super::OnEditDependencyDataModified(ModifiedDependencyData, ModifyReason);
+}
+
+//************ UListDataObject_StringInteger ************//

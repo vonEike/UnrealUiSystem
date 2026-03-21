@@ -36,9 +36,9 @@ void UWidget_ListEntry_Base::OnOwningListDataObjectSet(UListDataObject_Base* InO
 		InOwningListDataObject->OnDependencyDataModified.AddUObject(this, &ThisClass::OnOwningDependencyDataObjectModified);
 	}
 	
-	CachedOwningDataObject = InOwningListDataObject;
-	
 	OnToggleEditableState(InOwningListDataObject->IsDataCurrentlyEditable());
+	
+	CachedOwningDataObject = InOwningListDataObject;
 }
 
 void UWidget_ListEntry_Base::OnOwningListDataObjectModified(UListDataObject_Base* OwningModifiedData,

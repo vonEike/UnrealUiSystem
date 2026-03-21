@@ -171,6 +171,7 @@ void UWidget_OptionsScreen::OnListViewListDataModified(UListDataObject_Base* Mod
 	{
 		return;
 	}
+
 	if (ModifiedData->CanResetBackToDefaultValue())
 	{
 		ResettableDataArray.AddUnique(ModifiedData);

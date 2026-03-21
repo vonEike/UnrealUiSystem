@@ -37,7 +37,7 @@ TArray<UListDataObject_Base*> UOptionsDataRegistry::GetListSourceItemBySelectedI
 	UListDataObject_Collection* FoundTabCollection = *FoundTabCollectionPtr;
 
 	TArray<UListDataObject_Base*> AllChildListItems;
-	
+
 	for (UListDataObject_Base* ChildListData : FoundTabCollection->GetAllChildListData())
 	{
 		if (!ChildListData)
@@ -50,12 +50,12 @@ TArray<UListDataObject_Base*> UOptionsDataRegistry::GetListSourceItemBySelectedI
 			FindChildListDataRecursively(ChildListData, AllChildListItems);
 		}
 	}
-	
+
 	return AllChildListItems;
 }
 
 void UOptionsDataRegistry::FindChildListDataRecursively(UListDataObject_Base* InParentListData,
-	TArray<UListDataObject_Base*>& OutAllChildListData)
+                                                        TArray<UListDataObject_Base*>& OutAllChildListData)
 {
 	if (!InParentListData || !InParentListData->HasAnyChildListData())
 	{
@@ -103,7 +103,8 @@ void UOptionsDataRegistry::InitGameplayCollectionTab()
 	{
 		UListDataObject_String* SaveOptions = NewObject<UListDataObject_String>();
 		SaveOptions->SetDataId(FName("SaveOptions"));
-		SaveOptions->SetSoftDescriptionImage(UFrontendFunctionLibrary::GetFrontendSoftImageByTag(FrontendGameplayTags::Frontend_Image_TestImage));
+		SaveOptions->SetSoftDescriptionImage(
+			UFrontendFunctionLibrary::GetFrontendSoftImageByTag(FrontendGameplayTags::Frontend_Image_TestImage));
 		SaveOptions->SetDataDisplayName(FText::FromString("Save Options"));
 
 		GameplayTabCollection->AddChildListData(SaveOptions);
@@ -122,7 +123,7 @@ void UOptionsDataRegistry::InitAudioCollectionTab()
 		UListDataObject_Collection* VolumeSettingsCollection = NewObject<UListDataObject_Collection>();
 		VolumeSettingsCollection->SetDataId(FName("VolumeSettingsCollection"));
 		VolumeSettingsCollection->SetDataDisplayName(FText::FromString(TEXT("Volume Settings")));
-		
+
 		AudioTabCollection->AddChildListData(VolumeSettingsCollection);
 		//Overall Volume
 		{
@@ -139,10 +140,10 @@ void UOptionsDataRegistry::InitAudioCollectionTab()
 			OverallVolume->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetOverallVolume));
 			OverallVolume->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetOverallVolume));
 			OverallVolume->SetShouldApplySettingsImmediately(true);
-			
+
 			VolumeSettingsCollection->AddChildListData(OverallVolume);
 		}
-		
+
 		//Music Volume
 		{
 			UListDataObject_Scalar* MusicVolume = NewObject<UListDataObject_Scalar>();
@@ -158,10 +159,10 @@ void UOptionsDataRegistry::InitAudioCollectionTab()
 			MusicVolume->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetMusicVolume));
 			MusicVolume->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetMusicVolume));
 			MusicVolume->SetShouldApplySettingsImmediately(true);
-			
+
 			VolumeSettingsCollection->AddChildListData(MusicVolume);
 		}
-		
+
 		{
 			UListDataObject_Scalar* TestItem = NewObject<UListDataObject_Scalar>();
 			TestItem->SetDataId(FName("TestItem"));
@@ -172,9 +173,9 @@ void UOptionsDataRegistry::InitAudioCollectionTab()
 			TestItem->SetDefaultValueFromString(LexToString(1.f));
 			TestItem->SetDisplayNumericType(ECommonNumericType::Percentage);
 			TestItem->SetNumberFormattingOptions(UListDataObject_Scalar::NoDecimal());
-			
+
 			TestItem->SetShouldApplySettingsImmediately(true);
-			
+
 			VolumeSettingsCollection->AddChildListData(TestItem);
 		}
 	}
@@ -187,7 +188,7 @@ void UOptionsDataRegistry::InitVideoCollectionTab()
 	UListDataObject_Collection* VideoTabCollection = NewObject<UListDataObject_Collection>();
 	VideoTabCollection->SetDataId(FName("VideoTabCollection"));
 	VideoTabCollection->SetDataDisplayName(FText::FromString(TEXT("Video")));
-	
+
 	UListDataObject_StringEnum* CreatedWindowMode = nullptr;
 
 	//Display Category
@@ -196,20 +197,21 @@ void UOptionsDataRegistry::InitVideoCollectionTab()
 		DisplayCategoryCollection->SetDataId(FName("DisplayCategoryCollection"));
 		DisplayCategoryCollection->SetDataDisplayName(FText::FromString(TEXT("Display")));
 		VideoTabCollection->AddChildListData(DisplayCategoryCollection);
-		
+
 		FOptionsDataEditConditionDescriptor PackagedBuildOnlyCondition;
-		
+
 		PackagedBuildOnlyCondition.SetEditConditionFunc(
 			[]()-> bool
 			{
 				const bool bIsEditor = GIsEditor || GIsPlayInEditorWorld;
-				
+
 				return !bIsEditor;
-			}	
+			}
 		);
-		
-		PackagedBuildOnlyCondition.SetDisabledRichReason(TEXT("\n\n<Disabled>This option is only available in packaged builds.</>"));
-		
+
+		PackagedBuildOnlyCondition.SetDisabledRichReason(
+			TEXT("\n\n<Disabled>This option is only available in packaged builds.</>"));
+
 		//Window Mode
 		{
 			UListDataObject_StringEnum* WindowMode = NewObject<UListDataObject_StringEnum>();
@@ -218,7 +220,7 @@ void UOptionsDataRegistry::InitVideoCollectionTab()
 			WindowMode->AddEnumOption(EWindowMode::Fullscreen, FText::FromString(TEXT("Fullscreen")));
 			WindowMode->AddEnumOption(EWindowMode::Windowed, FText::FromString(TEXT("Windowed")));
 			WindowMode->AddEnumOption(EWindowMode::WindowedFullscreen, FText::FromString(TEXT("Windowed Fullscreen")));
-			WindowMode->SetDefaultValueFromEnumOption(EWindowMode::WindowedFullscreen);
+			WindowMode->SetDefaultValueFromEnumOption(EWindowMode::Fullscreen);
 			WindowMode->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetFullscreenMode));
 			WindowMode->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetFullscreenMode));
 			WindowMode->SetShouldApplySettingsImmediately(true);
@@ -226,7 +228,7 @@ void UOptionsDataRegistry::InitVideoCollectionTab()
 			WindowMode->AddEditCondition(PackagedBuildOnlyCondition);
 			DisplayCategoryCollection->AddChildListData(WindowMode);
 		}
-		
+
 		//Display Resolution
 		{
 			UListDataObject_StringResolution* ScreenResolution = NewObject<UListDataObject_StringResolution>();
@@ -237,26 +239,120 @@ void UOptionsDataRegistry::InitVideoCollectionTab()
 			ScreenResolution->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetScreenResolution));
 			ScreenResolution->SetShouldApplySettingsImmediately(true);
 			ScreenResolution->AddEditCondition(PackagedBuildOnlyCondition);
-			
+
 			FOptionsDataEditConditionDescriptor WindowModeEditCondition;
-			
+
 			WindowModeEditCondition.SetEditConditionFunc(
-				[CreatedWindowMode]()->bool
+				[CreatedWindowMode]()-> bool
 				{
-					const bool bIsBorderlessWindow = CreatedWindowMode->GetCurrentValueAsEnum<EWindowMode::Type>() == EWindowMode::WindowedFullscreen;
-					
+					const bool bIsBorderlessWindow = CreatedWindowMode->GetCurrentValueAsEnum<EWindowMode::Type>() ==
+						EWindowMode::WindowedFullscreen;
+
 					return !bIsBorderlessWindow;
 				}
 			);
-			WindowModeEditCondition.SetDisabledRichReason(TEXT("\n\n<Disabled>This option is only available when the window mode is set to Windowed Fullscreen.</>"));
+			WindowModeEditCondition.SetDisabledRichReason(TEXT(
+				"\n\n<Disabled>Screen Resolution is not adjustable when the 'Window Mode' is set to Borderless Window. The value must match with the maximum allowed resolution.</>"));
 			WindowModeEditCondition.SetDisabledForcedStringValue(ScreenResolution->GetMaximumAllowedResolution());
 			ScreenResolution->AddEditCondition(WindowModeEditCondition);
-			
+
 			ScreenResolution->AddEditDependencyData(CreatedWindowMode);
-			
+
 			DisplayCategoryCollection->AddChildListData(ScreenResolution);
 		}
 	}
+
+	//Graphics Category
+	{
+		UListDataObject_Collection* GraphicsCategoryCollection = NewObject<UListDataObject_Collection>();
+		GraphicsCategoryCollection->SetDataId(FName("GraphicsCategoryCollection"));
+		GraphicsCategoryCollection->SetDataDisplayName(FText::FromString(TEXT("Graphics")));
+
+		VideoTabCollection->AddChildListData(GraphicsCategoryCollection);
+
+
+		//Display Gamma
+		{
+			UListDataObject_Scalar* DisplayGamma = NewObject<UListDataObject_Scalar>();
+			DisplayGamma->SetDataId(FName("DisplayGamma"));
+			DisplayGamma->SetDataDisplayName(FText::FromString(TEXT("Brightness")));
+			DisplayGamma->SetDescriptionRichText(FText::FromString(TEXT("This is description for Brightness")));
+			DisplayGamma->SetDisplayValueRange(TRange<float>(0.f, 1.f));
+			DisplayGamma->SetOutputValueRange(TRange<float>(1.7f, 2.7f)); //The default value Unreal has is: 2.2f
+			DisplayGamma->SetDisplayNumericType(ECommonNumericType::Percentage);
+			DisplayGamma->SetNumberFormattingOptions(UListDataObject_Scalar::NoDecimal());
+			DisplayGamma->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetCurrentDisplayGamma));
+			DisplayGamma->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetCurrentDisplayGamma));
+			DisplayGamma->SetDefaultValueFromString(LexToString(2.2f));
+
+			GraphicsCategoryCollection->AddChildListData(DisplayGamma);
+		}
+
+		UListDataObject_StringInteger* CreatedOverallQuality = nullptr;
+
+		//Overall Quality
+		{
+			UListDataObject_StringInteger* OverallQuality = NewObject<UListDataObject_StringInteger>();
+			OverallQuality->SetDataId(FName("OverallQuality"));
+			OverallQuality->SetDataDisplayName(FText::FromString(TEXT("Overall Quality")));
+			OverallQuality->SetDescriptionRichText(FText::FromString(TEXT("This is description for OverallQuality")));
+			OverallQuality->AddIntegerOption(0, FText::FromString(TEXT("Low")));
+			OverallQuality->AddIntegerOption(1, FText::FromString(TEXT("Normal")));
+			OverallQuality->AddIntegerOption(2, FText::FromString(TEXT("High")));
+			OverallQuality->AddIntegerOption(3, FText::FromString(TEXT("Epic")));
+			OverallQuality->AddIntegerOption(4, FText::FromString(TEXT("Cinematic")));
+			OverallQuality->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetOverallScalabilityLevel));
+			OverallQuality->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetOverallScalabilityLevel));
+			OverallQuality->SetShouldApplySettingsImmediately(true);
+
+			GraphicsCategoryCollection->AddChildListData(OverallQuality);
+
+			CreatedOverallQuality = OverallQuality;
+		}
+
+		//Resolution Scale
+		{
+			UListDataObject_Scalar* ResolutionScale = NewObject<UListDataObject_Scalar>();
+			ResolutionScale->SetDataId(FName("ResolutionScale"));
+			ResolutionScale->SetDataDisplayName(FText::FromString(TEXT("3D Resolution")));
+			ResolutionScale->SetDescriptionRichText(FText::FromString(TEXT("This is description for ResolutionScale")));
+			ResolutionScale->SetDisplayValueRange(TRange<float>(0.f, 1.f));
+			ResolutionScale->SetOutputValueRange(TRange<float>(0.f, 1.f));
+			ResolutionScale->SetDisplayNumericType(ECommonNumericType::Percentage);
+			ResolutionScale->SetNumberFormattingOptions(UListDataObject_Scalar::NoDecimal());
+			ResolutionScale->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetResolutionScaleNormalized));
+			ResolutionScale->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetResolutionScaleNormalized));
+			ResolutionScale->SetShouldApplySettingsImmediately(true);
+
+			ResolutionScale->AddEditDependencyData(CreatedOverallQuality);
+
+			GraphicsCategoryCollection->AddChildListData(ResolutionScale);
+		}
+		
+		//Global Illumination Quality
+		{
+			UListDataObject_StringInteger* GlobalIlluminationQuality = NewObject<UListDataObject_StringInteger>();
+			GlobalIlluminationQuality->SetDataId(FName("GlobalIlluminationQuality"));
+			GlobalIlluminationQuality->SetDataDisplayName(FText::FromString(TEXT("Global Illumination")));
+			GlobalIlluminationQuality->SetDescriptionRichText(FText::FromString(TEXT("This is description for GlobalIlluminationQuality")));
+			GlobalIlluminationQuality->AddIntegerOption(0,FText::FromString(TEXT("Low")));
+			GlobalIlluminationQuality->AddIntegerOption(1,FText::FromString(TEXT("Normal")));
+			GlobalIlluminationQuality->AddIntegerOption(2,FText::FromString(TEXT("High")));
+			GlobalIlluminationQuality->AddIntegerOption(3,FText::FromString(TEXT("Epic")));
+			GlobalIlluminationQuality->AddIntegerOption(4,FText::FromString(TEXT("Cinematic")));
+			GlobalIlluminationQuality->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetGlobalIlluminationQuality));
+			GlobalIlluminationQuality->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetGlobalIlluminationQuality));
+			GlobalIlluminationQuality->SetShouldApplySettingsImmediately(true);
+
+			GlobalIlluminationQuality->AddEditDependencyData(CreatedOverallQuality);
+
+			CreatedOverallQuality->AddEditDependencyData(GlobalIlluminationQuality);
+
+			GraphicsCategoryCollection->AddChildListData(GlobalIlluminationQuality);
+		}
+		
+	}
+
 	RegisteredOptionsTabCollections.Add(VideoTabCollection);
 }
 

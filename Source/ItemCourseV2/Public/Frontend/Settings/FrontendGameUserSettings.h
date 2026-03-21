@@ -13,12 +13,15 @@ class ITEMCOURSEV2_API UFrontendGameUserSettings : public UGameUserSettings
 public:
 	static UFrontendGameUserSettings* Get();
 	
+	//**** Gameplay Tab Settings ****//
 	UFUNCTION()
 	FString GetCurrentGameDifficulty() const {return GameDifficulty;};
 	
 	UFUNCTION()
 	void SetCurrentGameDifficulty(const FString& InCurrentGameDifficulty) {GameDifficulty = InCurrentGameDifficulty;};
+	//**** Gameplay Tab Settings ****//
 	
+	//**** Audio Tab Settings ****//
 	UFUNCTION()
 	float GetOverallVolume() const {return OverallVolume;}
 	
@@ -26,10 +29,21 @@ public:
 	void SetOverallVolume(float InVolume);
 	
 	UFUNCTION()
-	float GetMusicVolume() const {return OverallVolume;}
+	float GetMusicVolume() const {return MusicVolume;}
 	
 	UFUNCTION()
 	void SetMusicVolume(float InVolume);
+	//**** Audio Tab Settings ****//
+	
+	
+	//**** Video Tab Settings ****//
+	UFUNCTION()
+	float GetCurrentDisplayGamma() const;
+	
+	UFUNCTION()
+	void SetCurrentDisplayGamma(float InNewGamma);
+	
+	//**** Video Tab Settings ****//
 	
 private:
 	//**** Gameplay TAB ****//

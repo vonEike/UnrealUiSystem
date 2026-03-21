@@ -36,6 +36,8 @@ private:
 	
 	void OnPreviousSettingButtonPressed();
 	
+	void OnRotatorValueChanged(int32 Value, bool bUserInitiated);
+	
 	UPROPERTY(BlueprintReadOnly, meta=(AllowPrivateAccess = "true", BindWidget))
 	UFrontendCommonButtonBase* CommonButton_NextSetting;
 	
